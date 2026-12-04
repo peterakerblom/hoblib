@@ -15,6 +15,8 @@ var destination: Vector2
 @onready var icon: TextureRect = $TextureRectIcon
 var is_leaving = false
 
+signal exited
+
 func _ready() -> void:
 	$InteractionArea.area_entered.connect(_on_interaction_area_entered)
 	$InteractionArea.area_exited.connect(_on_interaction_area_exited)

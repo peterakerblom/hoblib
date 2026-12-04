@@ -1,27 +1,29 @@
-[gd_scene load_steps=5 format=3 uid="uid://c7wqa8xl3a25h"]
+[gd_scene format=3 uid="uid://c7wqa8xl3a25h"]
 
-[ext_resource type="Script" path="res://scripts/interactables/bookshelf.gd" id="1_70u5a"]
+[ext_resource type="Script" uid="uid://bkhjgbvbmg8e6" path="res://scripts/interactables/bookshelf.gd" id="1_70u5a"]
 [ext_resource type="Texture2D" uid="uid://bopieh5w7nu3t" path="res://assets/bookshelf.png" id="2_3nw4b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tdjwy"]
 size = Vector2(50, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bpojt"]
-size = Vector2(34, 34)
+size = Vector2(34, 11)
 
-[node name="Bookshelf" type="Area2D"]
+[node name="Bookshelf" type="Area2D" unique_id=402037965]
 script = ExtResource("1_70u5a")
 
-[node name="InteractZone" type="CollisionShape2D" parent="."]
-position = Vector2(0, 25)
+[node name="InteractZone" type="CollisionShape2D" parent="." unique_id=1769434250]
+position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_tdjwy")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=893305425]
 texture_filter = 1
-position = Vector2(0, -12)
+position = Vector2(0, -21)
 texture = ExtResource("2_3nw4b")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=637742986]
+position = Vector2(0, -9)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1399526915]
+position = Vector2(0, 11.5)
 shape = SubResource("RectangleShape2D_bpojt")

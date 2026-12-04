@@ -52,13 +52,33 @@ func update(_delta) -> void:
 		npc.animated_sprite.play("walk_down")
 
 
+#func physics_update(delta) -> void:
+	#if npc.global_position.distance_to(npc.destination) <= 5.0:
+		#if npc.is_leaving:
+			#var tween = npc.create_tween()
+			#
+			#await tween.tween_property(npc, "modulate", 0, 1.0)
+			#npc.emit_signal("exited")
+			#npc.queue_free()
+		#else:
+			#npc.change_state(Enums.NpcStateEnum.IDLE_GENRE_REQUEST)
+		#return
+
 func physics_update(delta) -> void:
 	if npc.global_position.distance_to(npc.destination) <= 5.0:
 		if npc.is_leaving:
-			npc.queue_free()
+			npc.is_leaving = false
+			var tween = npc.create_tween()
+			# Animera enbart alfa-kanalen (:a) till 0.0 under 1.0 sekund
+			tween.tween_property(npc, "modulate:a", 0.0, 1.0)
+			await tween.finished
+			if is_instance_valid(npc):
+				npc.emit_signal("exited")
+				npc.queue_free()
 		else:
 			npc.change_state(Enums.NpcStateEnum.IDLE_GENRE_REQUEST)
 		return
+
 
 	var direction = npc.global_position.direction_to(npc.destination)
 	npc.velocity = direction * npc.speed

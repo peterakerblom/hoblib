@@ -7,3 +7,6 @@
 [node name="Level" parent="." unique_id=241710488 instance=ExtResource("1_0wfyh")]
 
 [node name="MinigameLayer" type="CanvasLayer" parent="." unique_id=71409735]
+
+[node name="GameWonLayer" type="CanvasLayer" parent="." unique_id=103341919]
+layer = 3
